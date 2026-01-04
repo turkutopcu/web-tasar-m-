@@ -1,0 +1,17 @@
+body{
+font-size: 13px;
+background-color: rgb(184, 208, 204);
+}
+h1{
+    font-size: 20px;
+}
+
+img{
+    height: 200px;
+    width: 210px;
+    border-radius: 150px;
+    border-color: rgb(29, 28, 28);
+    border-width: 5px;
+    border-style: solid;
+}
+

@@ -1,0 +1,27 @@
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  width: 200px;
+  background-color: #300000;
+}
+
+li a {
+  display: block;
+  color: black;
+  padding: 8px 16px;
+  text-decoration: none;
+}
+
+
+tr {
+  background-color: rgb(6, 114, 161);
+}
+
+td p a:hover {
+  color: rgb(31, 23, 19);
+  background-color: #780d02;
+  font-size: large;
+ font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+

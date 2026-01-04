@@ -1,0 +1,29 @@
+.ogrenci{
+    text-align: center;
+    color: rgb(123, 0, 0);
+    font-family: monospace;
+}
+.soyad{
+text-align: left;
+color: rgb(123, 0, 0);
+font-size: medium;
+font-family: monospace;
+}
+.ogrnum{
+    color: blue;
+    font-family: monospace;
+}
+body{
+    background-color: rgb(152, 151, 158);
+}
+.ad{
+    color: black;
+    font-family: monospace;
+}
+#eposta{
+    color: rgb(231, 133, 13);
+    font-family: monospace;
+}
+#başlık , #başlık2{
+color: rgb(4, 78, 17);
+}

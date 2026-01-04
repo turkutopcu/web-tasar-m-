@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="karpalogo.jpeg" type="image/png">
+<title>Karpa Seramik - Eskişehir Şubesi</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+/* ---  RENK PALETİ --- */
+:root {
+--primary: #FF6F00; /*Sitenin ana rengi */
+--primary-glow: rgba(255, 111, 0, 0.5);    /* Ana rengin şeffaflığını ayarlar */
+--dark-bg: #0a0a0a;     /* sitenin arka plan rengini ayarlar */
+--card-bg: #141414;     /* kartların arka plan rengidir   */ 
+--text-light: #ffffff;  /*metin rengi*/ 
+--text-gray: #a0a0a0;   /* ikincil metin rengi */
+}
+
+* {
+margin: 0;  /* boşluk ayarlar */
+padding: 0; /* kenarların iç boşluğunu tanımlar */
+box-sizing: border-box;  /* etiketin genişliğine ve yüksekliğine border ve paddingi dahil eder */
+font-family: 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;   /* yazı tipini ayarlar */
+scroll-behavior: smooth;  /* sayfa içindeki linklere tıklandığında kayarak gitmesini sağlar */
+}
+
+body {
+background-color: var(--dark-bg);
+color: var(--text-light);
+line-height: 1.6;
+overflow-x: hidden;  /* yatay kaydırma çubuğunu gizler */
+}
+
+a { text-decoration: none; color: inherit; transition: 0.3s; }
+ul { list-style: none; }
+
+/* --- NAVBAR (HEADER) --- */
+header {
+position: fixed; /* Menüyü ekrana sabitler sağ sola kaymaz */
+top: 25px;   /* üstten boşluk bırakır */
+left: 50%; transform: translateX(-50%); /*  Menüyü Ortalar */
+  max-width: 1200px; width: 95%;    /* Genişiliği ayarlar fazla büyümesini engeller */
+padding: 10px 30px;  /* kenarların iç boşluğunu tanımlar */
+z-index: 1000;  /* Diğer tüm elementlerin üstünde durmasını sağlar */
+display: flex;  /* */
+justify-content: space-between; /* */
+align-items: center; /* Ortalar */
+border-radius: 40px; /* Köşeleri yuvarlar */
+
+/* Glassmorphism */
+background: rgba(20, 20, 20, 0.65);
+backdrop-filter: blur(25px) saturate(180%);
+-webkit-backdrop-filter: blur(25px) saturate(180%);
+border: 1px solid rgba(255, 255, 255, 0.08); /* kenarlık ekler */
+box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.7);  /* gölge ekler */
+}
+
+.logo {
+font-size: 24px;  /* yazı boyunu ekler */
+font-weight: 800;  /* yazı tipi kalınlığını ayarlar */
+color: var(--text-light);
+letter-spacing: 1px;   /* harf aralığını ayarlar */
+z-index: 10;
+display: flex;
+ align-items: center;   /* Ortalar */
+}
+.logo span { color: var(--primary); font-size: 16px; margin-left: 10px; border-left: 2px solid #333; padding-left: 10px; }
+
+/* --- AKIŞKAN MENÜ (NAVBAR) --- */
+.navbar {
+position: relative;  /* öge konumlandırmasını sağlar */
+background: rgba(255, 255, 255, 0.02);
+border-radius: 30px; /* köşeleri esnek yapar */
+padding: 4px; /* kenarların iç boşluğunu tanımlar */
+display: flex;
+align-items: center;
+}
+
+.navbar ul {
+display: flex;
+position: relative; /* öge konumlandırmasını sağlar */
+margin: 0;
+padding: 0;   /* kenarların iç boşluğunu tanımlar */
+z-index: 2;
+}
+
+.navbar ul li { position: relative; margin: 0 2px; }
+
+.navbar ul li a {
+display: block;
+padding: 10px 20px;  /* kenarların iç boşluğunu tanımlar */
+color: var(--text-gray);
+font-weight: 500;
+font-size: 14px;
+transition: color 0.4s ease;
+position: relative; /* öge konumlandırmasını sağlar */
+z-index: 5;
+text-align: center;
+}
+
+.navbar ul li a:hover,
+.navbar ul li a.active { color: #fff; }
+
+/* --- GEZEN MARKER (TURUNCU KUTUCUK) --- */
+#marker {
+position: absolute; /* Mutlak pozisyonun ayarlar */
+left: 0; top: 4px;
+height: calc(100% - 8px);
+width: 0;
+border-radius: 25px;   /* köşeleri esnek yapar */
+transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1); /* navbarda animasyonlu kaydırır */
+z-index: 1;
+pointer-events: none;
+background: linear-gradient(135deg, rgba(255, 111, 0, 0.2), rgba(255, 111, 0, 0.4));
+box-shadow: inset 0 0 10px rgba(255, 130, 0, 0.3), 0 5px 20px rgba(255, 111, 0, 0.3);
+border: 1px solid rgba(255, 160, 100, 0.15);
+backdrop-filter: blur(4px);
+}
+
+/* --- ARAMA ÇUBUĞU --- */
+.search-container {
+position: relative;  /* öge konumlandırmasını sağlar */
+margin-left: 20px;   /* dış boşluk */
+}
+
+.search-box {
+background: rgba(255, 255, 255, 0.05);
+border: 1px solid rgba(255, 255, 255, 0.1);
+border-radius: 30px;
+padding: 10px 15px 10px 45px; /* kenarların iç boşluğunu tanımlar */
+color: white;
+font-size: 14px;
+width: 200px;
+transition: 0.3s;
+}
+
+.search-box:focus {
+background: rgba(255, 255, 255, 0.1);
+border-color: var(--primary);
+width: 240px;
+box-shadow: 0 0 15px rgba(255, 111, 0, 0.2);  /* parlama efekti verir */
+}
+
+.search-icon {
+position: absolute;
+left: 15px;
+top: 50%;
+transform: translateY(-50%);  /* dikey olarak tam ortalar */
+color: var(--text-gray);
+transition: 0.3s;
+}
+
+
+/* --- HERO --- */
+.hero {
+height: 100vh;
+background: linear-gradient(to bottom, rgba(0,0,0,0.5), var(--dark-bg)), url('https://images.unsplash.com/photo-1620626012053-93f2bc723386?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+background-size: cover; /*  görüntü kalitesini bozmadan ve hiç boşluk bırakmadan kutuyu doldurur */
+background-position: center;
+background-attachment: fixed;  /* sayfayı kaydırsam bile arka plan fotoğrafı sabit kalır */
+display: flex;
+flex-direction: column; /* kutuların dikey şekilde alt alta yerleştirir */
+justify-content: center; /* DİKEYDE ORTALAR */
+align-items: center; /* Ortalar */
+text-align: center;
+padding: 0 20px;  /* kenarların iç boşluğunu tanımlar */
+}
+.hero h1 { font-size: 4rem; font-weight: 700; margin-bottom: 20px; }
+.hero h1 span { color: var(--primary); }
+.hero p { color: var(--text-gray); max-width: 600px; font-size: 1.1rem; }
+
+/* --- GENEL BÖLÜM STİLLERİ --- */
+.section-padding { padding: 100px 10%; /* kenarların iç boşluğunu tanımlar */ }
+.section-title { text-align: center; margin-bottom: 60px; }
+.section-title h2 { font-size: 2.5rem; color: white; }
+.section-title h2 span { color: var(--primary); }
+.section-title p { color: #777; margin-top: 10px; }
+
+/* KARTLAR */
+.category-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* ekran genişliğine göre yan yana kaç kart sığacağını hesaplar */
+     gap: 30px; /* gap: kartlar arası boşluk */
+                                                                                      }
+.category-card {
+background: var(--card-bg);
+padding: 40px;  /* kenarların iç boşluğunu tanımlar */
+border-radius: 24px;  /* köşeleri esnek yapar */
+border: 1px solid rgba(255,255,255,0.05);
+text-align: center; transition: 0.4s;
+}
+.category-card:hover { border-color: var(--primary); /* üzerine gelince kenarlık turuncu olur */
+    transform: translateY(-10px); /* kart yukarı doğru kalkar */  }
+.category-card i { font-size: 2.5rem; color: var(--primary); margin-bottom: 20px; }
+.category-card h3 { color: white; margin-bottom: 10px; }
+.category-card p { color: #888; font-size: 0.9rem; }
+
+/* REFERANSLAR & LOGOLAR (GÜNCELLENDİ) */
+.brands-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+gap: 20px;
+margin-top: 20px;
+}
+
+.brand-box {
+background: #1a1a1a;
+height: 100px;
+display: flex;
+justify-content: center;  /* Logoyu yatayda ortalar */
+align-items: center; /* ortalar */
+border-radius: 15px;
+border: 1px solid rgba(255,255,255,0.05);
+transition: 0.3s;
+overflow: hidden;  /* makaslama işlemi yapar fazla olanı düzenler */
+padding: 15px; /* kenarların iç boşluğunu tanımlar */
+}
+
+/* Logo Resimleri için Stil */
+.brand-box img {
+max-width: 100%;
+max-height: 100%;
+object-fit: contain;  /* Resim kutuya sığacak şekilde ölçeklenir */
+filter: grayscale(100%) opacity(0.6); /* Başlangıçta gri ve soluk */  
+transition: all 0.4s ease;
+}
+
+.brand-box:hover {
+border-color: var(--primary);
+background: #222;
+transform: scale(1.05); /* nesneyi boyut olarak büyütür */
+box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+.brand-box:hover img {
+filter: grayscale(0%) opacity(1); /* Üzerine gelince renklenir ve tam görünür olur */
+transform: scale(1.1);
+}
+
+/* HAKKIMIZDA */
+.about-content { display: grid; /* elementi iki boyutlu ızgara sistemine dönüştürür*/  grid-template-columns: 1fr 1fr; gap: 50px;
+  align-items: center; /* Ortalar */ } 
+.about-img img { width: 100%; border-radius: 20px; filter: grayscale(100%); transition: 0.5s; }
+.about-img img:hover { filter: grayscale(0); }
+.about-text h3 { font-size: 2rem; color: white; margin-bottom: 15px; }
+.about-text p { color: #999; margin-bottom: 15px; }
+
+/* İLETİŞİM */
+.contact-container { display: grid; grid-template-columns: 1fr 1.5fr; gap: 50px; }
+.contact-form input, .contact-form textarea {
+width: 100%; padding: 15px; /* kenarların iç boşluğunu tanımlar */
+ margin-bottom: 15px;
+background: #1a1a1a; border: 1px solid #333; color: white; border-radius: 12px; outline:none;
+}
+.contact-form input:focus, .contact-form textarea:focus { border-color: var(--primary); }
+.btn-submit { background: var(--primary); width: 100%; padding: 15px; border: none; border-radius: 12px; color: white; font-weight: bold; cursor: pointer; transition: 0.3s; }
+.btn-submit:hover { background: #e65100; }
+
+/* GOOGLE MAPS */
+.map-container {
+width: 100%; height: 250px; background: #222; margin-top: 30px;
+border-radius: 15px; overflow: hidden; border: 1px solid #333;
+}
+.map-container iframe { width: 100%; height: 100%; border: 0; filter: grayscale(100%) invert(92%) contrast(83%); }
+
+footer { background: black; padding: 40px; text-align: center; color: #555; border-top: 1px solid #222; margin-top: 50px; } /* grayscale(100%): Haritayı siyah beyaz yapar.
+       invert(92%): Renkleri tersine çevirir (Beyazlar siyaha, siyahlar beyaza döner).
+       Böylece harita "Dark Mode" gibi görünür.
+    */
+
+/* MOBILE */
+@media (max-width: 900px) {
+header { width: 95%; top: 10px; padding: 15px; flex-direction: column; gap: 10px; border-radius: 20px; } /* Navbar'ı sıkıştırır */
+.navbar { display: none; }      /* Menü linklerini mobilde gizler */
+.search-container { width: 100%; margin: 0; }  /*  konumunu sabitler ve içindeki ögelerin hizalamasını sağlar */
+.search-box { width: 100%; } /* kullanıcının klavyeden yazdığı giriş alanıdır */
+.search-box:focus { width: 100%; }
+.hero h1 { font-size: 2.5rem; }  /* Başlık yazı boyutunu küçültür */
+.about-content, .contact-container { grid-template-columns: 1fr; }  /* Yan yana duran resim ve yazıyı alt alta alır */
+}
+</style>
+</head>
+<body>
+
+<header>
+<img src="karpalogo.jpeg" width="120" style="border-radius: 5px;">
+<div class="logo"><span>ESKİŞEHİR</span></div>
+
+<nav class="navbar">
+<div id="marker"></div>
+<ul>
+<li><a href="#hero" class="nav-link active">Anasayfa</a></li>
+<li><a href="#koleksiyon" class="nav-link">Koleksiyon</a></li>
+<li><a href="#referanslar" class="nav-link">Referanslar</a></li>
+<li><a href="#hakkimizda" class="nav-link">Kurumsal</a></li>
+<li><a href="#iletisim" class="nav-link">İletişim</a></li>
+</ul>
+</nav>
+
+<div class="search-container">
+<input type="text" class="search-box" placeholder="Ürün ara...">
+<i class="fas fa-search search-icon"></i>
+</div>
+</header>
+
+<section id="hero" class="hero">
+<h1>Mekânın Ruhu <br> <span>KARPA Seramik</span> ile Canlansın.</h1>
+<p>Eskişehir'in en kapsamlı toptan ve perakende seramik mağazası.</p>
+</section>
+
+<section id="koleksiyon" class="section-padding" style="background: #0f0f0f;">
+<div class="section-title">
+<h2>Ürün <span>Gruplarımız</span></h2>
+<p>Eviniz için en iyisi.</p>
+</div>
+<div class="category-grid">
+<div class="category-card">
+<i class="fas fa-layer-group"></i>
+<h3>Seramik & Granit</h3>
+<p>Modern dokular, büyük ebatlar.</p>
+</div>
+<div class="category-card">
+<i class="fas fa-sink"></i>
+<h3>Vitrifiye</h3>
+<p>Lavabo ve klozet sistemleri.</p>
+</div>
+<div class="category-card">
+<i class="fas fa-faucet"></i>
+<h3>Armatür</h3>
+<p>Tasarruflu batarya sistemleri.</p>
+</div>
+<div class="category-card">
+<i class="fas fa-tools"></i>
+<h3>Yapı Kimyasalları</h3>
+<p>Güçlü yapıştırıcı ve derz dolgular.</p>
+</div>
+</div>
+</section>
+
+<section id="referanslar" class="section-padding">
+<div class="section-title">
+<h2>Çözüm <span>Ortaklarımız</span></h2>
+<p>Sektörün dev markaları Karpa güvencesiyle.</p>
+</div>
+<div class="brands-grid">
+<div class="brand-box">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Vitra_Logo.svg/1200px-Vitra_Logo.svg.png" alt="VitrA">
+</div>
+
+<div class="brand-box">
+<img src="https://bienseramik.com.tr/assets/img/logo.png" alt="Bien">
+</div>
+
+<div class="brand-box">
+<img src="https://ngkutahyaseramik.com.tr/assets/images/logo.svg" alt="Kütahya Seramik">
+</div>
+
+<div class="brand-box">
+<img src="https://www.egeseramik.com/assets/images/logo.svg" alt="Ege Seramik">
+</div>
+
+<div class="brand-box">
+<img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Kale_Grubu_logo.svg" alt="Kale">
+</div>
+
+<div class="brand-box">
+<img src="https://www.seramiksan.com.tr/assets/img/logo.svg" alt="Seramiksan">
+</div>
+</div>
+</section>
+
+<section id="hakkimizda" class="section-padding" style="background: var(--card-bg);">
+<div class="about-content">
+<div class="about-text">
+<h3 style="color:var(--primary);">Eskişehir Karpa Hakkında</h3>
+<h2 style="font-size:2rem; margin-bottom:20px; color:white;">Kaliteyi Zemine İşliyoruz</h2>
+<p>Karpa Seramik olarak Eskişehir bölgesinde inşaat sektörünün güvenilir tedarikçisiyiz. 2000 m² kapalı depo alanı ve hızlı lojistik ağımız ile projelerinize değer katıyoruz.</p>
+<ul style="color:#888; margin-top:20px;">
+<li style="margin-bottom:10px;"><i class="fas fa-check" style="color:var(--primary); margin-right:10px;"></i> Toptan Fiyatına Perakende</li>
+<li style="margin-bottom:10px;"><i class="fas fa-check" style="color:var(--primary); margin-right:10px;"></i> Mimari Danışmanlık</li>
+</ul>
+</div>
+<div class="about-img">
+<img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Showroom">
+</div>
+</div>
+</section>
+
+<section id="iletisim" class="section-padding">
+<div class="section-title">
+<h2>Bize <span>Ulaşın</span></h2>
+</div>
+<div class="contact-container">
+<div class="contact-info">
+<h3 style="color:white; margin-bottom:20px;">İletişim Bilgileri</h3>
+<p style="color:#888; margin-bottom:10px;"><i class="fas fa-map-marker-alt" style="color:var(--primary); margin-right:10px;"></i> Organize Sanayi Bölgesi, 1. Cadde, Eskişehir</p>
+<p style="color:#888; margin-bottom:10px;"><i class="fas fa-phone" style="color:var(--primary); margin-right:10px;"></i> +90 (222) 123 45 67</p>
+<p style="color:#888;"><i class="fas fa-envelope" style="color:var(--primary); margin-right:10px;"></i> info@karpaseramik.com</p>
+
+<div class="map-container">
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12273.80416973682!2d30.6558661!3d39.7828756!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cc3e66042105e9%3A0x9599d14619726056!2sEski%C5%9Fehir%20Organize%20Sanayi%20B%C3%B6lgesi%20M%C3%BCd%C3%BCrl%C3%BC%C4%9F%C3%BC!5e0!3m2!1str!2str!4v1700000000000!5m2!1str!2str" allowfullscreen="" loading="lazy"></iframe>
+</div>
+</div>
+
+<form class="contact-form">
+<h3 style="color:white; margin-bottom:20px;">Fiyat Teklifi Alın</h3>
+<input type="text" placeholder="Adınız Soyadınız">
+<input type="tel" placeholder="Telefon Numaranız">
+<input type="email" placeholder="E-Posta Adresiniz">
+<textarea rows="4" placeholder="Mesajınız veya Ürün Talebiniz"></textarea>
+<button type="submit" class="btn-submit">Gönder</button>
+</form>
+</div>
+</section>
+
+<footer>
+<p>©️ 2025 Karpa Seramik Eskişehir. Tüm hakları saklıdır.</p>
+</footer>
+
+<script>
+const marker = document.querySelector('#marker');
+const nav = document.querySelector('.navbar');
+const items = document.querySelectorAll('.nav-link');
+
+function indicator(el) {
+const navRect = nav.getBoundingClientRect();
+const elRect = el.getBoundingClientRect();
+const relativeLeft = elRect.left - navRect.left;
+
+marker.style.left = relativeLeft + "px";
+marker.style.width = elRect.width + "px";
+}
+
+items.forEach(link => {
+link.addEventListener('mouseenter', (e) => indicator(e.target));
+link.addEventListener('click', (e) => {
+items.forEach(item => item.classList.remove('active'));
+e.target.classList.add('active');
+indicator(e.target);
+});
+});
+
+nav.addEventListener('mouseleave', () => {
+const activeItem = document.querySelector('.nav-link.active');
+if(activeItem) indicator(activeItem);
+});
+
+window.addEventListener('load', () => {
+const activeItem = document.querySelector('.nav-link.active');
+if(activeItem) setTimeout(() => indicator(activeItem), 100);
+});
+
+window.addEventListener('resize', () => {
+const activeItem = document.querySelector('.nav-link.active');
+if(activeItem) indicator(activeItem);
+});
+</script>
+
+</body>
+</html>
